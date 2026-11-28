@@ -36,28 +36,18 @@ jobs:
             throw "Missing required SCS telemetry exports!"
           }
 
-      - name: Package release assets
+      - name: Package release zip
         shell: pwsh
         run: |
           $ver = "${{ github.ref_name }}"
           $zipPath = "build\convoy_traffic_fix-$ver.zip"
           Compress-Archive -Path "build\convoy_traffic_fix.dll", "README.md" -DestinationPath $zipPath -Force
-          $h1 = (Get-FileHash "build\convoy_traffic_fix.dll" -Algorithm SHA256).Hash.ToLower()
-          $h2 = (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLower()
-          @(
-            "$h1  convoy_traffic_fix.dll"
-            "$h2  convoy_traffic_fix-$ver.zip"
-          ) | Set-Content -Encoding ASCII "build\SHA256SUMS.txt"
-          Get-Content "build\SHA256SUMS.txt"
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: convoy_traffic_fix-${{ github.ref_name }}
-          path: |
-            build/convoy_traffic_fix.dll
-            build/convoy_traffic_fix-${{ github.ref_name }}.zip
-            build/SHA256SUMS.txt
+          path: build/convoy_traffic_fix-${{ github.ref_name }}.zip
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
@@ -67,8 +57,6 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           gh release create $tag `
-            "build\convoy_traffic_fix.dll" `
             "build\convoy_traffic_fix-$tag.zip" `
-            "build\SHA256SUMS.txt" `
             --title "Convoy Traffic Fix $tag" `
             --generate-notes

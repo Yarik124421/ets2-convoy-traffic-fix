@@ -22,7 +22,7 @@ A lightweight native plugin (`convoy_traffic_fix.dll`) for **Euro Truck Simulato
 
 > **Important:** For best results, **all players in the Convoy (including the host)** should install the plugin.
 
-1. Download `convoy_traffic_fix.dll` from the [Releases](../../releases) page.
+1. Download `convoy_traffic_fix-*.zip` from the [Releases](../../releases) page and extract `convoy_traffic_fix.dll`.
 2. Open your ETS2 folder:
    `...\Euro Truck Simulator 2\bin\win_x64\`
 3. Create a `plugins` folder there (if it doesn't exist yet) and copy `convoy_traffic_fix.dll` into it:
@@ -65,7 +65,7 @@ The standalone DLL (statically linked, no extra runtimes required) will be built
 
 > **Важно:** плагин рекомендуется поставить **всем участникам Конвоя, включая хоста**.
 
-1. Скачайте `convoy_traffic_fix.dll` со страницы [Releases](../../releases).
+1. Скачайте `convoy_traffic_fix-*.zip` со страницы [Releases](../../releases) и распакуйте `convoy_traffic_fix.dll`.
 2. Откройте папку с игрой:
    `...\Euro Truck Simulator 2\bin\win_x64\`
 3. Создайте папку `plugins` (если её ещё нет) и скопируйте туда `convoy_traffic_fix.dll`:
